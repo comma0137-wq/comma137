@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>쉼표137 · 공간·바베큐·오시는길 안내</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://comma0137-wq.github.io/comma137/">
+<meta property="og:title" content="쉼표137 안내 · 공간·바베큐·오시는길">
+<meta property="og:description" content="용인 수지 고기리계곡 독채 쉼표137 공간 소개, 바베큐·불멍 불 피우는 법, 버스·주차 및 이용안내">
+<meta property="og:image" content="https://comma0137-wq.github.io/comma137/space-yard.jpg">
+<style>
+  :root {
+    --bg: #EAEFE9;
+    --surface: #FCFDFA;
+    --surface-soft: #F3F7F4;
+    --ink: #24302A;
+    --ink-muted: #58665E;
+    --forest: #12382A;
+    --forest-soft: #E1ECE5;
+    --brown: #6C3622;
+    --brown-soft: #F7EFE9;
+    --gold: #AE844A;
+    --warn: #B83824;
+    --warn-bg: #FDF2F0;
+    --border: rgba(18, 56, 42, 0.14);
+    --shadow: 0 8px 24px rgba(18, 56, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131916;
+      --surface: #1B231F;
+      --surface-soft: #222C27;
+      --ink: #F1F4F1;
+      --ink-muted: #A7B5AC;
+      --forest: #6FB392;
+      --forest-soft: rgba(111, 179, 146, 0.14);
+      --brown: #E0A387;
+      --brown-soft: rgba(224, 163, 135, 0.12);
+      --gold: #D3A86A;
+      --warn: #F0806D;
+      --warn-bg: rgba(240, 128, 109, 0.12);
+      --border: rgba(241, 244, 241, 0.12);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 14px 28px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .hero-cover {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+  }
+  .hero-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(18, 56, 42, 0.72) 0%, rgba(18, 56, 42, 0.05) 38%, transparent 100%);
+  }
+  .hero-badge {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    z-index: 2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-badge span {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .hero-badge h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .hero-body {
+    padding: 16px 18px 18px;
+  }
+  .hero-body p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    word-break: keep-all;
+    margin-bottom: 12px;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .spec-row { grid-template-columns: repeat(4, 1fr); }
+  }
+  .spec-pill {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+  .spec-pill .k { font-size: 11px; color: var(--ink-muted); display: block; }
+  .spec-pill .v { font-size: 13.5px; font-weight: 700; color: var(--forest); display: block; margin-top: 1px; }
+
+  /* Sticky Tabs */
+  .tabs-wrap {
+    position: sticky;
+    top: 8px;
+    z-index: 25;
+    background: rgba(252, 253, 250, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 6px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .tabs-wrap { background: rgba(27, 35, 31, 0.94); }
+  }
+  .tab-btn {
+    flex: 1 0 auto;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: #12382A;
+    color: #FFFFFF;
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 17.5px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .sub-text {
+    font-size: 14px;
+    color: var(--ink-muted);
+    word-break: keep-all;
+    margin-bottom: 14px;
+  }
+
+  /* Gallery Grid */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 560px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+  }
+  .g-item {
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    cursor: zoom-in;
+  }
+  .g-item img {
+    width: 100%;
+    height: 124px;
+    object-fit: cover;
+    display: block;
+  }
+  .g-cap {
+    padding: 7px 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  /* BBQ / Firepit */
+  .supply-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 560px) {
+    .supply-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .supply-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 14px;
+  }
+  .supply-box.fire { background: var(--brown-soft); }
+  .supply-head {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .supply-box.fire .supply-head { color: var(--brown); }
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .supply-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .gif-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface-soft);
+    margin-bottom: 14px;
+  }
+  .gif-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .step-list {
+    display: grid;
+    gap: 8px;
+  }
+  .step-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    word-break: keep-all;
+  }
+  .step-num {
+    background: #12382A;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-num.brown { background: #6C3622; }
+
+  /* Transit & Parking */
+  .bus-card {
+    background: var(--forest-soft);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+  }
+  .bus-stop {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .bus-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .bus-list {
+    display: grid;
+    gap: 8px;
+  }
+  .bus-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13.5px;
+    word-break: keep-all;
+  }
+  .bus-badge {
+    background: #1F7A4C;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .addr-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 560px) {
+    .addr-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .addr-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .addr-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .addr-text {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    user-select: text;
+    -webkit-user-select: text;
+    word-break: keep-all;
+  }
+  .addr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-mini {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 9px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-mini.primary {
+    background: #12382A;
+    color: #fff;
+    border-color: #12382A;
+  }
+
+  .warn-box {
+    background: var(--warn-bg);
+    border: 1px solid rgba(184, 56, 36, 0.25);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .guide-img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: block;
+    cursor: zoom-in;
+    margin-top: 8px;
+  }
+
+  /* Rules */
+  .rule-item {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .rule-item:last-child { border-bottom: none; padding-bottom: 2px; }
+  .rule-item:first-of-type { padding-top: 2px; }
+  .rule-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .rule-num { font-weight: 800; font-size: 14px; color: var(--forest); flex-shrink: 0; }
+  .rule-title { font-weight: 700; font-size: 15px; color: var(--ink); word-break: keep-all; }
+  .rule-desc { font-size: 13.5px; color: var(--ink-muted); padding-left: 34px; word-break: keep-all; }
+
+  /* Recycle & Checklist */
+  .recycle-box {
+    background: var(--forest-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 15px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    word-break: keep-all;
+  }
+  .recycle-box strong { color: var(--forest); }
+  .check-list { display: grid; gap: 8px; }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-row input { width: 20px; height: 20px; accent-color: #12382A; flex-shrink: 0; }
+  .check-row.done span { text-decoration: line-through; opacity: 0.55; }
+  .check-row span { font-size: 14px; font-weight: 600; word-break: keep-all; }
+
+  /* Bottom Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(252, 253, 250, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 30;
+  }
+  @media (prefers-color-scheme: dark) {
+    .bottom-bar { background: rgba(27, 35, 31, 0.94); }
+  }
+  .bottom-inner { max-width: 780px; margin: 0 auto; display: flex; gap: 10px; }
+  .cta-btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 10px;
+    border-radius: 12px;
+    background: #12382A;
+    color: #fff;
+  }
+  .cta-btn.sub {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 100;
+    overflow: auto;
+    padding: 20px 10px;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; height: auto; border-radius: 10px; }
+  .lb-close {
+    position: fixed;
+    top: 14px; right: 16px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-cover">
+      <img src="space-yard.jpg" alt="쉼표137 마당 전경">
+      <div class="hero-badge">
+        <h1>쉼표137</h1>
+        <span>용인 수지 고기리계곡 도보 5분 · 하루 한 팀 독채</span>
+      </div>
+    </div>
+    <div class="hero-body">
+      <p>멀리 떠나지 않아도 숲과 계곡 곁에서 우리만의 속도로 쉬어가는 프라이빗 당일 독채 공간입니다.</p>
+      <div class="spec-row">
+        <div class="spec-pill"><span class="k">실내 구성</span><span class="v">방 2 · 화장실 2 · 거실</span></div>
+        <div class="spec-pill"><span class="k">야외 공간</span><span class="v">넓은 마당 · 평상 · 해먹</span></div>
+        <div class="spec-pill"><span class="k">기준 인원</span><span class="v">10명 (미취학 5명 무료)</span></div>
+        <div class="spec-pill"><span class="k">주차 안내</span><span class="v">마당 3대 + 인근 10대+</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" role="tablist">
+    <button type="button" class="tab-btn active" onclick="showTab('space', this)">🏡 공간 소개</button>
+    <button type="button" class="tab-btn" onclick="showTab('bbq', this)">🔥 바베큐·불멍</button>
+    <button type="button" class="tab-btn" onclick="showTab('way', this)">🚌 오시는 길·주차</button>
+    <button type="button" class="tab-btn" onclick="showTab('rules', this)">📋 이용안내</button>
+    <button type="button" class="tab-btn" onclick="showTab('out', this)">♻️ 퇴실·분리수거</button>
+  </nav>
+
+  <!-- 1. 공간 소개 -->
+  <section id="tab-space" class="panel active">
+    <div class="card">
+      <h2 class="card-title">🏡 우리 팀만 쓰는 프라이빗 독채</h2>
+      <p class="sub-text">방 2개, 화장실 2개, 넓은 거실과 주방, 빔프로젝터까지 실내도 넉넉하고, 문만 열면 바로 이어지는 마당에서 바베큐·불멍·해먹까지 하루 종일 자유롭게 즐기실 수 있어요. (사진을 누르면 크게 보입니다)</p>
+      <div class="gallery">
+        <div class="g-item" onclick="openLb('space-living.jpg')"><img src="space-living.jpg" alt="거실"><div class="g-cap">거실 · 라운지</div></div>
+        <div class="g-item" onclick="openLb('space-lounge.jpg')"><img src="space-lounge.jpg" alt="실내 공간"><div class="g-cap">실내 휴식 공간</div></div>
+        <div class="g-item" onclick="openLb('space-kitchen.jpg')"><img src="space-kitchen.jpg" alt="주방"><div class="g-cap">주방 · 우드 테이블</div></div>
+        <div class="g-item" onclick="openLb('space-room1.jpg')"><img src="space-room1.jpg" alt="방 1"><div class="g-cap">방 1 · 접이식 매트</div></div>
+        <div class="g-item" onclick="openLb('space-room2.jpg')"><img src="space-room2.jpg" alt="방 2"><div class="g-cap">방 2 · 접이식 매트</div></div>
+        <div class="g-item" onclick="openLb('space-bath1.png')"><img src="space-bath1.png" alt="화장실 1"><div class="g-cap">화장실 1</div></div>
+        <div class="g-item" onclick="openLb('space-bath2.png')"><img src="space-bath2.png" alt="화장실 2"><div class="g-cap">화장실 2</div></div>
+        <div class="g-item" onclick="openLb('space-yard.jpg')"><img src="space-yard.jpg" alt="마당"><div class="g-cap">넓은 마당 · 해먹</div></div>
+        <div class="g-item" onclick="openLb('space-bbq-ext.jpg')"><img src="space-bbq-ext.jpg" alt="바베큐 텐트"><div class="g-cap">바베큐 텐트 외관</div></div>
+        <div class="g-item" onclick="openLb('space-bbq-in.jpg')"><img src="space-bbq-in.jpg" alt="바베큐장 내부"><div class="g-cap">바베큐장 내부</div></div>
+        <div class="g-item" onclick="openLb('space-firepit.jpg')"><img src="space-firepit.jpg" alt="불멍 화로"><div class="g-cap">불멍 화로대</div></div>
+        <div class="g-item" onclick="openLb('space-rocking.jpg')"><img src="space-rocking.jpg" alt="마당 흔들의자"><div class="g-cap">마당 · 흔들의자</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🍳 주방 비치 물품 안내</h2>
+      <p class="sub-text">기본 가전부터 아이 식기까지 넉넉히 준비되어 있어 가볍게 오셔도 됩니다.</p>
+      <div class="supply-grid" style="margin-bottom:0;">
+        <div class="supply-box">
+          <div class="supply-head">주방 가전</div>
+          <div class="chip-list" style="margin-bottom:0;">
+            <span class="chip">냉장고</span>
+            <span class="chip">전자레인지</span>
+            <span class="chip">밥솥</span>
+            <span class="chip">식기세척기</span>
+            <span class="chip">인덕션</span>
+            <span class="chip">정수기</span>
+          </div>
+        </div>
+        <div class="supply-box">
+          <div class="supply-head">조리도구 · 식기 · 아이 식기</div>
+          <div class="chip-list" style="margin-bottom:0;">
+            <span class="chip">냄비 3개</span>
+            <span class="chip">프라이팬 2개</span>
+            <span class="chip">각종 조리도구</span>
+            <span class="chip">그릇·접시·식기류</span>
+            <span class="chip">위스키잔·와인잔·머그컵</span>
+            <span class="chip">유아 식판·접시·식기 세트</span>
+            <span class="chip">종량제 봉투·행주·수세미</span>
+          </div>
+        </div>
+      </div>
+      <p class="supply-note" style="margin-top:12px;">※ 키친타올·비닐 등 <strong>일회용품은 제공되지 않습니다.</strong></p>
+    </div>
+  </section>
+
+  <!-- 2. 바베큐·불멍 -->
+  <section id="tab-bbq" class="panel">
+    <div class="card">
+      <h2 class="card-title">🍖 바베큐 · 불멍 제공 품목</h2>
+      <div class="supply-grid">
+        <div class="supply-box">
+          <div class="supply-head">🔥 바베큐 세팅</div>
+          <div class="chip-list">
+            <span class="chip">숯</span>
+            <span class="chip">착화제</span>
+            <span class="chip">토치</span>
+            <span class="chip">장갑</span>
+            <span class="chip">스토브</span>
+            <span class="chip">코펠</span>
+          </div>
+          <p class="supply-note">고기와 드실 음식만 챙겨오시면 됩니다. (개인 화구·전기조리기구 반입 및 사용 금지)</p>
+        </div>
+        <div class="supply-box fire">
+          <div class="supply-head">🪵 불멍 세팅</div>
+          <div class="chip-list">
+            <span class="chip">장작 10kg</span>
+            <span class="chip">오로라가루</span>
+            <span class="chip">토치</span>
+            <span class="chip">장갑</span>
+          </div>
+          <p class="supply-note">추가 장작 필요 시 <strong>1박스당 10,000원</strong>입니다. 마당 이용은 이웃 배려를 위해 밤 10시에 마무리해 주세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🔥 바베큐 숯불 피우는 법</h2>
+      <div class="gif-box"><img src="bbq-fire-guide.gif" alt="바베큐 숯불 피우는 법 안내"></div>
+      <div class="step-list">
+        <div class="step-row"><span class="step-num">1</span><span>그릴 바닥 중앙에 <strong>착화제 2~3개</strong>를 간격을 두고 놓습니다.</span></div>
+        <div class="step-row"><span class="step-num">2</span><span>공기가 통할 틈을 남기며 착화제 위로 <strong>숯을 피라미드 모양</strong>으로 쌓아주세요.</span></div>
+        <div class="step-row"><span class="step-num">3</span><span><strong>토치</strong>로 착화제에 불을 붙이고 아래쪽 숯을 1~2분간 골고루 지져줍니다.</span></div>
+        <div class="step-row"><span class="step-num">4</span><span>10~15분 뒤 숯 겉면이 <strong>하얗게 피면</strong> 넓게 펼쳐 고기를 구워드세요! (물을 부으면 재가 날리니 주의해 주세요)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🪵 불멍 장작 피우는 법</h2>
+      <div class="gif-box"><img src="firepit-guide.gif" alt="불멍 장작 피우는 법 안내"></div>
+      <div class="step-list">
+        <div class="step-row"><span class="step-num brown">1</span><span>화로대 안에 공기가 통하도록 장작을 <strong>우물 정(井)자 또는 세모 모양</strong>으로 쌓아주세요.</span></div>
+        <div class="step-row"><span class="step-num brown">2</span><span>아래쪽 틈에 착화제를 두고 <strong>토치</strong>로 불을 붙여 불씨를 살립니다.</span></div>
+        <div class="step-row"><span class="step-num brown">3</span><span>장작 10kg을 한 번에 다 넣지 마시고, 불꽃이 안정되면 <strong>굵은 장작을 한두 개씩</strong> 추가해 주세요.</span></div>
+        <div class="step-row"><span class="step-num brown">4</span><span>불이 활활 타오를 때 <strong>오로라가루</strong>를 올리면 20~30분간 영롱한 무지개 불꽃을 즐기실 수 있어요.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 오시는 길·주차 -->
+  <section id="tab-way" class="panel">
+    <div class="card">
+      <h2 class="card-title">🚌 대중교통 (바로 앞 정류장 도보 1분)</h2>
+      <div class="bus-card">
+        <div class="bus-stop">📍 갈보리기도원 · 고기2리복지회관 (정류장번호 56474 / 56475)</div>
+        <div class="bus-sub">쉼표137 바로 앞 정류장입니다. 하차 후 걸어서 1분(약 37m) 거리예요.</div>
+        <div class="bus-list">
+          <div class="bus-row">
+            <span class="bus-badge">14번</span>
+            <span><strong>미금역</strong>(신분당선·수인분당선 2·7번 출구) ↔ 동천동 ↔ <strong>쉼표137 앞</strong> ↔ 대왕골 (배차 약 20~30분)</span>
+          </div>
+          <div class="bus-row">
+            <span class="bus-badge">14-1번</span>
+            <span><strong>죽전역·신세계사우스시티</strong>(수인분당선) ↔ 동천역 방면 ↔ <strong>쉼표137 앞</strong> ↔ 관음사</span>
+          </div>
+          <div class="bus-row">
+            <span class="bus-badge">802번</span>
+            <span><strong>수지구청역(2번 출구)</strong> ↔ 동천동 ↔ <strong>쉼표137 앞</strong> ↔ 대왕골 (2026년 신설 · <strong>약 120분 간격 / 하루 8회</strong>)</span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 12px;overflow-x:auto;">
+          <div style="font-size:12.5px;font-weight:800;color:var(--forest);margin-bottom:6px;">🕒 쉼표137 앞 정류장 첫차 · 막차 (예상)</div>
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);color:var(--ink-muted);">
+                <th style="padding:5px 4px;">노선</th>
+                <th style="padding:5px 4px;">역 방면 (나갈 때)</th>
+                <th style="padding:5px 4px;">쉼표137 도착 (올 때)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:6px 4px;font-weight:800;">14번</td>
+                <td style="padding:6px 4px;">05:52 ~ 23:52</td>
+                <td style="padding:6px 4px;">06:39 ~ 00:49</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:6px 4px;font-weight:800;">14-1번</td>
+                <td style="padding:6px 4px;">06:34 ~ 23:54</td>
+                <td style="padding:6px 4px;">06:58 ~ 00:25</td>
+              </tr>
+              <tr>
+                <td style="padding:6px 4px;font-weight:800;">802번</td>
+                <td style="padding:6px 4px;">06:38 ~ 21:48</td>
+                <td style="padding:6px 4px;">08:11 ~ 23:21</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
+          <div style="font-size:12.5px;color:var(--ink);">
+            <strong>📞 운수회사 문의</strong> · 수성교통 (14 · 14-1 · 802번)
+            <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">배차·운행 확인: <a href="tel:031-262-4864" style="color:var(--forest);font-weight:800;text-decoration:underline;">031-262-4864</a></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a class="btn-mini primary" href="https://map.naver.com/p/search/%EA%B0%88%EB%B3%B4%EB%A6%AC%EA%B8%B0%EB%8F%84%EC%9B%90.%EA%B3%A0%EA%B8%B02%EB%A6%AC%EB%B3%B5%EC%A7%80%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">실시간 버스 (네이버)</a>
+            <a class="btn-mini" href="https://map.kakao.com/link/search/%EA%B0%88%EB%B3%B4%EB%A6%AC%EA%B8%B0%EB%8F%84%EC%9B%90.%EA%B3%A0%EA%B8%B02%EB%A6%AC%EB%B3%B5%EC%A7%80%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+      </div>
+      <p class="sub-text" style="margin-bottom:0;">※ 평일 기점 출발 기준 예상 시각이며, 주말·교통 상황에 따라 달라질 수 있으니 출발 전 위 실시간 버스 버튼이나 수성교통으로 꼭 확인해 주세요.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🚗 자가용 · 주차 안내</h2>
+      <div class="warn-box">오른쪽 옆집 앞 공간은 이웃집 출입 공간이므로 절대 주차 금지입니다.</div>
+      <div class="addr-grid">
+        <div class="addr-card">
+          <div class="addr-label">쉼표137 (마당 옆 일렬 최대 3대 · 길게 눌러 복사)</div>
+          <div class="addr-text">경기도 용인시 수지구 이종무로 137 가동</div>
+          <div class="addr-actions">
+            <a class="btn-mini primary" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%9D%B4%EC%A2%85%EB%AC%B4%EB%A1%9C%20137%20%EA%B0%80%EB%8F%99" target="_blank" rel="noopener">네이버지도</a>
+            <a class="btn-mini" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%9D%B4%EC%A2%85%EB%AC%B4%EB%A1%9C%20137%20%EA%B0%80%EB%8F%99" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+        <div class="addr-card">
+          <div class="addr-label">추가 차량 전용 주차장 (도보 1분 · 길게 눌러 복사)</div>
+          <div class="addr-text">경기도 용인시 수지구 샘말로 150</div>
+          <div class="addr-actions">
+            <a class="btn-mini primary" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%83%98%EB%A7%90%EB%A1%9C%20150" target="_blank" rel="noopener">네이버지도</a>
+            <a class="btn-mini" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%83%98%EB%A7%90%EB%A1%9C%20150" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+      </div>
+      <p class="sub-text" style="margin-bottom:4px;"><strong>1. 마당 옆 주차 (최대 3대)</strong> — 누르면 크게 보여요</p>
+      <img class="guide-img" src="parking-yard.jpg" alt="마당 주차 안내" onclick="openLb(this.src)">
+      <p class="sub-text" style="margin-top:16px;margin-bottom:4px;"><strong>2. 전용 주차장 가는 길 (샘말로 150)</strong> — 누르면 크게 보여요</p>
+      <img class="guide-img" src="parking-route.jpg" alt="샘말로 150 가는 길" onclick="openLb(this.src)">
+    </div>
+  </section>
+
+  <!-- 4. 이용안내 -->
+  <section id="tab-rules" class="panel">
+    <div class="card">
+      <h2 class="card-title">📋 입실부터 이용 중 꼭 알아두실 내용</h2>
+      <div class="rule-item">
+        <div class="rule-head"><span class="rule-num">하나.</span><span class="rule-title">무인 운영 · 현관 비밀번호 & 입퇴실</span></div>
+        <p class="rule-desc">현관 비밀번호는 이용 당일 1시간 전 문자로 발송해 드립니다. 앞뒤 예약이 없을 경우에만 사전 조율 후 조기 입실·퇴실 연장이 가능하며 추가금이 발생합니다.</p>
+      </div>
+      <div class="rule-item">
+        <div class="rule-head"><span class="rule-num">둘.</span><span class="rule-title">보일러 & 난방 사용법</span></div>
+        <p class="rule-desc">전원 켜고 '실내/온수'로 사용해 주세요. 난방 시 25도 이상 설정하면 과부하 에러가 발생하며, 자동으로 25도로 내려갑니다.</p>
+      </div>
+      <div class="rule-item">
+        <div class="rule-head"><span class="rule-num">셋.</span><span class="rule-title">바베큐장 전원 · 개인 전기조리기구 및 실내 구이 조리 금지</span></div>
+        <p class="rule-desc">바베큐장 조명·팬히터·선풍기는 마당 이용 종료 시(밤 10시) 꼭 전원을 꺼주세요. 전력 과부하로 개인 전기조리기구(전기그릴·전기냄비 등) 사용은 금지이며, 실내에서는 연기·냄새가 나는 구이류 조리가 불가합니다.</p>
+      </div>
+      <div class="rule-item">
+        <div class="rule-head"><span class="rule-num">넷.</span><span class="rule-title">전 구역 금연 & 마당 매너</span></div>
+        <p class="rule-desc">실내외 전 구역 금연입니다(흡연은 큰길·꽁초는 휴지통). 이웃 배려를 위해 마당 이용은 밤 10시에 마칩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 퇴실·분리수거 -->
+  <section id="tab-out" class="panel">
+    <div class="card">
+      <h2 class="card-title">♻️ 분리수거 안내</h2>
+      <div class="recycle-box">
+        <strong>분리수거함은 바베큐장과 집 사이 데크 위</strong>에 준비되어 있습니다.<br>
+        별도로 묶거나 옮기실 필요 없이, <strong>통 안에 종류별로 넣어놓기만 하면 됩니다!</strong>
+      </div>
+
+      <h2 class="card-title" style="margin-top:6px;">✅ 퇴실 전 4가지 확인</h2>
+      <div class="check-list">
+        <label class="check-row"><input type="checkbox" onchange="toggleRow(this)"><span>① 분리수거 (바베큐장·집 사이 데크 위 통에 종류별 투입)</span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleRow(this)"><span>② 사용한 식기 세척 및 정리</span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleRow(this)"><span>③ 냉난방·실내 전등·바베큐장 전원 OFF</span></label>
+        <label class="check-row"><input type="checkbox" onchange="toggleRow(this)"><span>④ 현관문·창문 잠금 확인</span></label>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a class="cta-btn" href="tel:010-2285-0137">📞 문의 (010-2285-0137)</a>
+    <a class="cta-btn sub" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%88%98%EC%A7%80%EA%B5%AC%20%EC%9D%B4%EC%A2%85%EB%AC%B4%EB%A1%9C%20137%20%EA%B0%80%EB%8F%99" target="_blank" rel="noopener">🗺️ 네이버지도 길찾기</a>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLb()">
+  <button type="button" class="lb-close" onclick="closeLb()">닫기</button>
+  <img id="lb-img" src="" alt="확대 이미지">
+</div>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleRow(cb) {
+    cb.closest('.check-row').classList.toggle('done', cb.checked);
+  }
+  function openLb(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLb() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+</script>
+</body>
+</html>
