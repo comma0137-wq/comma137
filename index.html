@@ -208,6 +208,31 @@
     margin-bottom: 14px;
   }
 
+  /* Price Card */
+  .price-shot {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    box-shadow: 0 6px 18px rgba(18, 56, 42, 0.1);
+    cursor: zoom-in;
+    line-height: 0;
+  }
+  .price-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+  @media (prefers-color-scheme: dark) {
+    .price-shot {
+      border-color: rgba(241, 244, 241, 0.2);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+  }
+
   /* Gallery Grid */
   .gallery {
     display: grid;
@@ -569,6 +594,15 @@
 
   <!-- 1. 공간 소개 -->
   <section id="tab-space" class="panel active">
+    <div class="card">
+      <h2 class="card-title">💰 요금 한눈에 보기</h2>
+      <p class="sub-text" style="margin-bottom:10px;">평일·주말 요금과 미취학 아동 무료 기준을 한 장에 정리했습니다. (사진을 누르면 크게 보입니다)</p>
+      <div class="price-shot" onclick="openLb('price-card.png')">
+        <img src="price-card.png" alt="쉼표137 요금·공간 안내 카드 — 평일 올데이 13시간 1인 기준 종일 3만 원, 미취학 5명 무료">
+      </div>
+      <p class="supply-note" style="margin-top:10px;">※ 기준 인원 10인으로 계산한 1인 환산 금액입니다. 예약과 추가 옵션은 010-2285-0137로 문의해 주세요.</p>
+    </div>
+
     <div class="card">
       <h2 class="card-title">🏡 우리 팀만 쓰는 프라이빗 독채</h2>
       <p class="sub-text">방 2개, 화장실 2개, 넓은 거실과 주방, 빔프로젝터까지 실내도 넉넉하고, 문만 열면 바로 이어지는 마당(라탄 테이블 세트 · 해먹 · 흔들의자)에서 바베큐·불멍까지 하루 종일 자유롭게 즐기실 수 있어요. (사진을 누르면 크게 보입니다)</p>
