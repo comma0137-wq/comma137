@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://comma0137-wq.github.io/comma137/">
 <meta property="og:title" content="쉼표137 공식 이용·공간·오시는길 안내">
-<meta property="og:description" content="용인 수지 고기리계곡 독채 쉼표137 공간 소개, 바베큐·불멍 불 피우는 법, 버스·주차 및 이용안내">
+<meta property="og:description" content="용인 수지 고기리계곡 독채 쉼표137 공간 소개, 바베큐·불멍 불 피우는 법, 버스·주차·주변 마트·가볼 만한 곳 및 이용안내">
 <meta property="og:image" content="https://comma0137-wq.github.io/comma137/space-yard.jpg">
 <style>
   :root {
@@ -468,6 +468,60 @@
     margin-top: 8px;
   }
 
+  /* Nearby: marts & attractions */
+  .near-list { display: grid; gap: 8px; }
+  .near-row {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px;
+  }
+  .near-time {
+    flex-shrink: 0;
+    min-width: 66px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 7px;
+    line-height: 1.35;
+  }
+  .near-time b { display: block; font-size: 12.5px; font-weight: 800; color: var(--forest); }
+  .near-time span { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+  .near-body { flex: 1; min-width: 0; }
+  .near-name {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .near-map {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--forest);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+  .near-detail {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    word-break: keep-all;
+  }
+  .near-detail strong { color: var(--forest); font-weight: 800; }
+
   /* Rules */
   .rule-item {
     padding: 13px 0;
@@ -815,6 +869,92 @@
       <img class="guide-img" src="parking-yard.jpg" alt="마당 주차 안내" onclick="openLb(this.src)">
       <p class="sub-text" style="margin-top:16px;margin-bottom:4px;"><strong>2. 전용 주차장 가는 길 (도보 1분 · 샘말로 150)</strong> — 누르면 크게 보여요</p>
       <img class="guide-img" src="parking-route.jpg" alt="샘말로 150 가는 길" onclick="openLb(this.src)">
+    </div>
+
+    <div class="card" id="nearby">
+      <h2 class="card-title">🛒 주변 마트 · 편의점</h2>
+      <p class="sub-text">쉼표137(이종무로 137)에서 출발 기준입니다. 바베큐 고기·채소는 하나로마트 동천점에서 한 번에 장보시는 걸 추천드려요.</p>
+      <div class="near-list">
+        <div class="near-row">
+          <div class="near-time"><b>차 1분</b><span>도보 13분</span></div>
+          <div class="near-body">
+            <div class="near-name">CU 고기유원지점 <a class="near-map" href="https://map.naver.com/p/search/CU%20%EA%B3%A0%EA%B8%B0%EC%9C%A0%EC%9B%90%EC%A7%80%EC%A0%90" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">이종무로 59 · 가장 가까운 편의점 · 급한 생필품</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 6분</b><span>2.6km</span></div>
+          <div class="near-body">
+            <div class="near-name">새마을슈퍼 <a class="near-map" href="https://map.naver.com/p/search/%EC%83%88%EB%A7%88%EC%9D%84%EC%8A%88%ED%8D%BC%20%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">고기로377번길 1-1 · 매일 08:00~23:00 · 간단한 식자재·주류</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 16분</b><span>7.3km</span></div>
+          <div class="near-body">
+            <div class="near-name">수지농협 하나로마트 동천점 <a class="near-map" href="https://map.naver.com/p/search/%EC%88%98%EC%A7%80%EB%86%8D%ED%98%91%20%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8%20%EB%8F%99%EC%B2%9C%EC%A0%90" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">고기로 80 · 매일 09:00~21:00 · <strong>바베큐 장보기 추천</strong></div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 20분</b><span>7.2km</span></div>
+          <div class="near-body">
+            <div class="near-name">이마트 수지점 <a class="near-map" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%88%98%EC%A7%80%EC%A0%90" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">수지로 203 · 매일 10:00~23:00 · 대형 장보기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🌿 주변 가볼 만한 곳 · 관광지</h2>
+      <p class="sub-text">계곡 산책부터 막국수·카페·호수 나들이까지, 짧게 다녀오기 좋은 곳들입니다.</p>
+      <div class="near-list">
+        <div class="near-row">
+          <div class="near-time"><b>도보 5분</b><span>바로 아래</span></div>
+          <div class="near-body">
+            <div class="near-name">고기리계곡 <a class="near-map" href="https://map.naver.com/p/search/%EA%B3%A0%EA%B8%B0%EB%A6%AC%EA%B3%84%EA%B3%A1" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">고기동 821 · 쉼표137 아래로 이어지는 계곡 산책</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>도보 4분</b><span>0.2km</span></div>
+          <div class="near-body">
+            <div class="near-name">고기리 막국수 <a class="near-map" href="https://map.naver.com/p/search/%EA%B3%A0%EA%B8%B0%EB%A6%AC%20%EB%A7%89%EA%B5%AD%EC%88%98" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">이종무로 157 · 11:00~21:00 (주말 10:40~) · 화요일 휴무</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 4분</b><span>1.6km</span></div>
+          <div class="near-body">
+            <div class="near-name">고기리 대형 카페거리 <a class="near-map" href="https://map.naver.com/p/search/%EB%AA%A8%EC%86%8C%EB%B0%A4%EB%B6%80%20%EC%9A%A9%EC%9D%B8" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">고기로 437~470 일대 · 모소밤부·SETT 등 · 카페 헤일로는 도보권</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 8분</b><span>3.5km</span></div>
+          <div class="near-body">
+            <div class="near-name">낙생저수지 <a class="near-map" href="https://map.naver.com/p/search/%EB%82%99%EC%83%9D%EC%A0%80%EC%88%98%EC%A7%80" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">고기동 52 · 가벼운 호수 산책 코스</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 14분</b><span>5.3km</span></div>
+          <div class="near-body">
+            <div class="near-name">동천자연식물원 <a class="near-map" href="https://map.naver.com/p/search/%EB%8F%99%EC%B2%9C%EC%9E%90%EC%97%B0%EC%8B%9D%EB%AC%BC%EC%9B%90" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">동천로 233 · 10:00~17:00 (11~4월, 5~10월 ~17:30) · 매주 월요일 휴무</div>
+            <div class="near-detail">열대온실·미니동물원·아이 체험 공간 · 입장료 있음</div>
+          </div>
+        </div>
+        <div class="near-row">
+          <div class="near-time"><b>차 28~30분</b><span>드라이브</span></div>
+          <div class="near-body">
+            <div class="near-name">의왕 백운호수 · 바라산자연휴양림 <a class="near-map" href="https://map.naver.com/p/search/%EB%B0%B1%EC%9A%B4%ED%98%B8%EC%88%98%20%EC%9D%98%EC%99%95" target="_blank" rel="noopener">지도</a></div>
+            <div class="near-detail">호수 둘레길·숲 산책 · 바라산자연휴양림 08:00~18:00</div>
+          </div>
+        </div>
+      </div>
+      <p class="near-detail" style="margin-top:12px;">※ 거리·시간은 승용차 기준이며 교통 상황에 따라 달라질 수 있습니다. 운영시간·휴무일은 바뀔 수 있으니 방문 전에 확인해 주세요.</p>
     </div>
   </section>
 
