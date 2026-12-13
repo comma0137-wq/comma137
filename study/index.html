@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<title>오늘의 15분 공부</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --bg:#F5F0E2; --paper:#FFFDF6; --card:#FFFDF6;
+  --ink:#23201B; --ink-2:#5B5346; --ink-3:#948B7B;
+  --line:#E3DAC6; --line-2:#EFE7D5;
+  --m1:#A33127; --m1-soft:#F8E7E3;
+  --e5:#B0761B; --e5-soft:#FAF0DA;
+  --shadow:0 1px 2px rgba(90,72,40,.05), 0 14px 30px -22px rgba(90,72,40,.6);
+  --shadow-lift:0 2px 4px rgba(90,72,40,.06), 0 22px 40px -24px rgba(90,72,40,.7);
+  --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171310; --paper:#221D19; --card:#221D19;
+    --ink:#F2E9DF; --ink-2:#C3B5A5; --ink-3:#8C7E70;
+    --line:#3A322B; --line-2:#2B231D;
+    --m1:#FF8A7D; --m1-soft:#3A1A17;
+    --e5:#F0BE63; --e5-soft:#332714;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -22px rgba(0,0,0,1);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 24px 44px -26px rgba(0,0,0,1);
+  }
+}
+html,body{height:100%}
+body{
+  margin:0; min-height:100%;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  background-image:radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+@media (prefers-color-scheme:dark){
+  body{background-image:radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.05), rgba(255,255,255,0) 60%)}
+}
+main{
+  width:100%; max-width:760px; margin:0 auto;
+  padding:clamp(28px,7vw,72px) clamp(18px,5vw,28px) 0;
+  flex:1 0 auto;
+  display:flex; flex-direction:column; justify-content:center;
+}
+header{margin-bottom:clamp(22px,4vw,34px)}
+.kicker{
+  margin:0 0 12px; font-size:12px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3);
+  display:flex; align-items:center; gap:8px;
+}
+.kicker::after{
+  content:""; flex:1; height:1px; background:var(--line);
+}
+h1{
+  margin:0 0 12px;
+  font-size:clamp(28px,7.4vw,42px);
+  line-height:1.24; letter-spacing:-.02em; font-weight:800;
+}
+.lede{
+  margin:0; color:var(--ink-2);
+  font-size:clamp(14px,3.7vw,16px); line-height:1.65;
+}
+.cards{
+  display:grid; gap:clamp(12px,2.6vw,16px);
+  grid-template-columns:1fr;
+}
+@media (min-width:620px){
+  .cards{grid-template-columns:1fr 1fr}
+}
+.card{
+  --accent:var(--m1); --accent-soft:var(--m1-soft);
+  position:relative; display:flex; align-items:center; gap:clamp(12px,3vw,16px);
+  padding:clamp(18px,4.4vw,24px);
+  min-height:104px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  text-decoration:none; color:inherit;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  overflow:hidden;
+}
+.card::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+  background:var(--accent); opacity:.9;
+}
+.card.e5{--accent:var(--e5); --accent-soft:var(--e5-soft)}
+.card:hover{transform:translateY(-2px); box-shadow:var(--shadow-lift); border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.card:active{transform:translateY(0) scale(.99)}
+.badge{
+  flex:0 0 auto; width:clamp(46px,12vw,54px); height:clamp(46px,12vw,54px);
+  display:grid; place-items:center;
+  font-size:clamp(22px,5.6vw,26px); line-height:1;
+  background:var(--accent-soft); border-radius:14px;
+}
+.text{flex:1 1 auto; min-width:0}
+.name{
+  display:block; font-size:clamp(17px,4.4vw,20px); font-weight:800; letter-spacing:-.01em;
+}
+.sub{
+  display:block; margin-top:2px;
+  font-size:clamp(13px,3.4vw,14.5px); font-weight:700; color:var(--accent);
+}
+.meta{
+  display:block; margin-top:6px;
+  font-size:clamp(11.5px,3.1vw,12.5px); color:var(--ink-3); line-height:1.5;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.go{
+  flex:0 0 auto; color:var(--ink-3); font-size:18px;
+  transition:transform .16s ease, color .16s ease;
+}
+.card:hover .go{transform:translateX(3px); color:var(--accent)}
+footer{
+  width:100%; max-width:760px; margin:0 auto;
+  padding:clamp(26px,6vw,40px) clamp(18px,5vw,28px) calc(28px + env(safe-area-inset-bottom));
+  color:var(--ink-3); font-size:12px; line-height:1.7; text-align:center;
+}
+footer p{margin:0}
+footer .dot{opacity:.5; margin:0 6px}
+@media (prefers-reduced-motion:reduce){
+  .card,.go{transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">매일 조금씩</p>
+    <h1>오늘의 15분 공부</h1>
+    <p class="lede">오늘은 뭐부터 할까요? 시작할 공부를 골라 주세요.</p>
+  </header>
+
+  <nav class="cards" aria-label="공부 선택">
+    <a class="card m1" href="./m1/">
+      <span class="badge" aria-hidden="true">🎒</span>
+      <span class="text">
+        <span class="name">중1 공부</span>
+        <span class="sub">기말고사</span>
+        <span class="meta">국어 · 수학 · 영어 · 과학 · 사회</span>
+      </span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+
+    <a class="card e5" href="./e5/">
+      <span class="badge" aria-hidden="true">📘</span>
+      <span class="text">
+        <span class="name">초5 공부</span>
+        <span class="sub">15분 학습</span>
+        <span class="meta">국어 · 수학 · 영어 · 과학 · 사회</span>
+      </span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </nav>
+</main>
+
+<footer>
+  <p>푼 기록은 이 기기 브라우저에 저장돼요<span class="dot">·</span>하루 15분이면 충분해요</p>
+</footer>
+</body>
+</html>
