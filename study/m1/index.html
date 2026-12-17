@@ -676,6 +676,27 @@ textarea.ansin{font-size:13.5px;line-height:1.55;resize:none;letter-spacing:0}
 .td-tut-t span{font-size:9.8px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .td-tut-n{flex:0 0 auto;font-family:var(--font-num);font-size:10.5px;font-weight:700;color:var(--sub);background:var(--sub-soft);border-radius:99px;padding:2px 7px}
 
+/* 과외 회차 머리 배너 */
+.tut-bn{
+  margin:10px 0 10px;padding:10px 12px;border-radius:12px;
+  background:var(--sub-soft);border:1px solid color-mix(in srgb,var(--sub) 26%,transparent);
+}
+.tut-bn-top{display:flex;align-items:center;gap:8px}
+.tut-bn-i{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--sub) 22%,transparent);
+  display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;
+}
+.tut-bn-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tut-bn-t b{font-size:12.8px;letter-spacing:-.01em;color:var(--ink)}
+.tut-bn-t span{font-size:10.2px;line-height:1.45;color:var(--ink-2)}
+.tut-bn-w{
+  flex:0 0 auto;font-family:var(--font-num);font-size:9.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--sub);background:var(--paper);border-radius:99px;padding:2px 7px;
+  border:1px solid color-mix(in srgb,var(--sub) 28%,transparent);
+}
+.tut-bn-f{margin:7px 0 0;font-size:10.6px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+
 </style>
 </head>
 <body>
@@ -1537,9 +1558,10 @@ function tutorReportHTML(pg){
 }
 
 function step2TutorHTML(pg){
+  var g = isGraded(pg);
   return '<div class="step2"><span class="s2-no" aria-hidden="true">3</span>' +
     '<span class="s2-t">✏️ 확인 문제 ' + pg.qs.length + '문항</span>' +
-    '<span class="s2-n">정답·풀이는 제출 후</span></div>';
+    '<span class="s2-n">' + (g ? '문항마다 풀이가 열려 있어요' : '정답·풀이는 제출 후') + '</span></div>';
 }
 
 /* --- 선생님 음성 · 동화 듣기 · 결과 복사 동작 --- */
